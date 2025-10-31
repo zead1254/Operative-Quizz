@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operative Quiz by TheBoss</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Cairo', sans-serif;
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      .animate-fade-in-up {
+        animation: fadeInUp 0.5s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+    <!-- React & Babel for in-browser JSX transpilation -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-900 text-slate-100">
+    <div id="root"></div>
+    
+    <script type="text/babel">
+      // All application code is now in this single script tag.
+      // Babel will transpile and run it directly in the browser.
+
+      // --- From data/quizData.ts ---
+      const quizData = [
+          {
+              id: 1,
+              title: "Introduction & Fundamentals of Operative Dentistry",
+              questions: [
+                  { id: 1, question: "What is the core definition of Operative Dentistry?", options: ["The art and science of placing dental implants.", "The art and science of diagnosing, planning, and treating tooth defects without full coverage restorations.", "The surgical removal of diseased teeth.", "The study of dental materials only."], answer: "The art and science of diagnosing, planning, and treating tooth defects without full coverage restorations." },
+                  { id: 2, question: "The primary aims of operative dentistry are to restore:", options: ["Color, shape, and alignment.", "Form, function, and aesthetics.", "Pulp health and gingival contour.", "Occlusion and phonetics only."], answer: "Form, function, and aesthetics." },
+                  { id: 3, question: "Which of the following is the MOST common indication for operative treatment?", options: ["Trauma", "Dental Caries", "Aesthetic Improvement", "Defective Restorations"], answer: "Dental Caries" },
+                  { id: 4, question: "Non-carious tooth loss includes all of the following EXCEPT:", options: ["Attrition", "Abrasion", "Erosion", "Cavities"], answer: "Cavities" },
+                  { id: 5, question: "The modern concept in operative dentistry has shifted from \"Extension for prevention\" to:", options: ["\"Extraction for cure\"", "\"Conservation and prevention\"", "\"Full coverage for all\"", "\"Surgical intervention\""], answer: "\"Conservation and prevention\"" },
+                  { id: 6, question: "Which objective involves controlling disease before it worsens?", options: ["Diagnosis", "Prevention", "Interception", "Restoration"], answer: "Interception" },
+                  { id: 7, question: "Repairing a fractured tooth is an operative treatment indicated for:", options: ["Dental Caries", "Trauma", "Developmental Defects", "Aesthetic Improvement"], answer: "Trauma" },
+                  { id: 8, question: "What does the \"Preservation\" objective aim to maintain?", options: ["The strength of the restoration", "Tooth vitality and periodontal support", "The color of the adjacent teeth", "The patient's oral hygiene habits"], answer: "Tooth vitality and periodontal support" },
+                  { id: 9, question: "The replacement of a failed filling falls under which indication?", options: ["Non-carious Tooth Loss", "Defective Restorations", "Aesthetic Improvement", "Developmental Defects"], answer: "Defective Restorations" },
+                  { id: 10, question: "Managing a condition like enamel hypoplasia is an operative treatment for:", options: ["Trauma", "Dental Caries", "Developmental Defects", "Defective Restorations"], answer: "Developmental Defects" },
+                  { id: 11, question: "Which recent advancement focuses on \"drill-free\" tooth preparation?", options: ["Digital Imaging", "Air Abrasion", "Ozone Therapy", "Flowable Composites"], answer: "Air Abrasion" },
+                  { id: 12, question: "The use of Diagnodent is an advancement in which category?", options: ["Treatment Planning", "Tooth Preparation", "Diagnostic Aids", "Adhesive Dentistry"], answer: "Diagnostic Aids" },
+                  { id: 13, question: "What is the primary goal of \"Minimal Intervention Dentistry\"?", options: ["To extract teeth early", "To conserve as much healthy tooth structure as possible", "To use only the strongest materials", "To perform all procedures under magnification"], answer: "To conserve as much healthy tooth structure as possible" },
+                  { id: 14, question: "Which material category includes \"packable\" and \"flowable\" types?", options: ["Handpieces", "Composites", "Cements", "Liners"], answer: "Composites" },
+                  { id: 15, question: "The concept of \"sealing for prevention\" is best exemplified by:", options: ["Root Canal Treatment", "Pit and Fissure Sealants", "Full Crowns", "Dental Bridges"], answer: "Pit and Fissure Sealants" },
+                  { id: 16, question: "What is the main advantage of a conservative cavity design?", options: ["It is always faster to perform.", "It preserves healthy tooth structure.", "It requires more expensive materials.", "It eliminates the need for anesthesia."], answer: "It preserves healthy tooth structure." },
+                  { id: 17, question: "Enameloplasty is a procedure used to:", options: ["Remove deep caries.", "Smooth and round shallow fissures.", "Isolate the tooth with a rubber dam.", "Apply a fluoride varnish."], answer: "Smooth and round shallow fissures." },
+                  { id: 18, question: "When two cavities are very close, a key principle is to:", options: ["Always join them into one large cavity.", "Leave the enamel between them untouched.", "Join them only if the intervening enamel is weak or less than 0.5 mm thick.", "Extract the tooth."], answer: "Join them only if the intervening enamel is weak or less than 0.5 mm thick." },
+                  { id: 19, question: "Cusp capping is indicated when a cusp is weakened and extends beyond:", options: ["The gingival margin.", "The cementoenamel junction.", "Half its incline.", "The contact point."], answer: "Half its incline." },
+                  { id: 20, question: "The final step of \"Toilet of the Cavity\" aims to ensure the cavity is:", options: ["Deepened into the pulp.", "Clean, dry, and free of debris.", "Lined with a sedative material.", "Etched with acid."], answer: "Clean, dry, and free of debris." },
+                  { id: 21, question: "Which factor is NOT considered when determining the outline form of a cavity?", options: ["The patient's hair color.", "The extension of the carious lesion.", "The esthetic needs.", "The type of restorative material."], answer: "The patient's hair color." },
+                  { id: 22, question: "In a Class II cavity preparation, the gingival seat should be placed:", options: ["Coronal to the contact area.", "Apical to the contact but occlusal to the gingival margin.", "Directly on the pulp.", "At the incisal edge."], answer: "Apical to the contact but occlusal to the gingival margin." },
+                  { id: 23, question: "The recommended width of the isthmus in a Class II preparation is:", options: ["One-half the intercuspal distance.", "One-quarter the intercuspal distance.", "The same as the pulpal depth.", "Determined by the adjacent tooth."], answer: "One-quarter the intercuspal distance." },
+                  { id: 24, question: "For anterior teeth (Class III and IV), the dominant factor controlling the outline form is often:", options: ["Occlusal forces.", "Aesthetic requirements.", "The size of the tongue.", "The type of handpiece available."], answer: "Aesthetic requirements." },
+                  { id: 25, question: "The \"Reverse Curve\" in a Class II preparation is often used on the buccal wall of:", options: ["Maxillary central incisors.", "Mandibular molars.", "Mandibular canines.", "Maxillary third molars only."], answer: "Mandibular molars." }
+              ]
+          },
+          {
+              id: 2,
+              title: "Modern Advances in Operative Dentistry",
+              questions: [
+                  { id: 51, question: "Laser fluorescence devices like Diagnodent are primarily used for:", options: ["Curing composite resins.", "Detecting hidden caries.", "Cutting enamel and dentin.", "Polishing amalgam restorations."], answer: "Detecting hidden caries." },
+                  { id: 52, question: "Which modern technique uses a gel to soften carious dentin for easy removal?", options: ["Air Abrasion", "Chemo-mechanical Debridement", "Laser Debridement", "Ultrasonic Preparation"], answer: "Chemo-mechanical Debridement" },
+                  { id: 53, question: "Ozone therapy falls under which category of modern advances?", options: ["Diagnostic Aids", "Treatment Planning", "Tooth Preparation", "Adhesive Dentistry"], answer: "Treatment Planning" },
+                  { id: 54, question: "\"Smart composites\" refer to materials that:", options: ["Change color with temperature.", "Release fluoride or other therapeutic agents.", "Can be placed without etching.", "Are softer than regular composites."], answer: "Release fluoride or other therapeutic agents." },
+                  { id: 55, question: "The technology that uses aluminum oxide particles for tooth preparation is called:", options: ["Laser ablation", "Air abrasion", "Ultrasonic scaling", "Electro-surgery"], answer: "Air abrasion" },
+                  { id: 56, question: "Which diagnostic tool provides 3D imaging?", options: ["FOTI", "TACT", "Diagnodent", "MRMI"], answer: "TACT" },
+                  { id: 57, question: "FOTI (Fiber-Optic Transillumination) is used to detect:", options: ["Pulp vitality.", "Hidden proximal caries.", "Root fractures.", "Gingival inflammation."], answer: "Hidden proximal caries." },
+                  { id: 58, question: "The primary advantage of \"Incremental packing\" in composite restoration is to:", options: ["Save time.", "Reduce the C-factor and polymerization stress.", "Use less material.", "Make the restoration harder."], answer: "Reduce the C-factor and polymerization stress." },
+                  { id: 59, question: "\"Soft-start polymerization\" helps to:", options: ["Increase the curing time.", "Reduce shrinkage stress in composite resins.", "Soften the dentin.", "Whiten the tooth."], answer: "Reduce shrinkage stress in composite resins." },
+                  { id: 60, question: "Fiberoptic handpieces are beneficial because they:", options: ["Cost less than traditional handpieces.", "Provide improved illumination in the cavity.", "Cut faster than high-speed handpieces.", "Do not require a water coolant."], answer: "Provide improved illumination in the cavity." },
+                  { id: 61, question: "\"Smart prep burs\" are designed to:", options: ["Cut enamel more aggressively.", "Remove carious dentin selectively while preserving sound dentin.", "Polish the final restoration.", "Only be used on primary teeth."], answer: "Remove carious dentin selectively while preserving sound dentin." },
+                  { id: 62, question: "Nanocomposites contain filler particles that are:", options: ["Larger than those in traditional composites.", "Extremely small, improving polishability and strength.", "Made entirely of glass.", "Not used in posterior teeth."], answer: "Extremely small, improving polishability and strength." },
+                  { id: 63, question: "SonicFill is a system designed for:", options: ["Etching the tooth surface.", "The bulk placement of composite resin.", "Air abrasion preparation.", "Laser cavity detection."], answer: "The bulk placement of composite resin." },
+                  { id: 64, question: "The \"Fissurite system\" is associated with:", options: ["Diagnostic imaging.", "Minimally invasive fissure preparation.", "Root canal obturation.", "Gingival retraction."], answer: "Minimally invasive fissure preparation." },
+                  { id: 65, question: "CVD burs are known for their:", options: ["Low cost and disposability.", "Extreme hardness and durability.", "Flexibility in curved canals.", "Use only in orthodontics."], answer: "Extreme hardness and durability." },
+                  { id: 66, question: "The primary goal of \"Minimal Intervention Dentistry\" is:", options: ["To perform the fastest procedure possible.", "To conserve healthy tooth structure.", "To use the cheapest materials available.", "To avoid using local anesthesia."], answer: "To conserve healthy tooth structure." },
+                  { id: 67, question: "Which advancement helps control the \"smear layer\"?", options: ["FOTI", "Dentin bonding agents", "Ozone therapy", "High-speed handpieces"], answer: "Dentin bonding agents" },
+                  { id: 68, question: "\"Flowable composites\" are characterized by their:", options: ["High viscosity and strength.", "Low viscosity and ability to adapt to small cavities.", "Inability to be light-cured.", "Exclusive use for core build-ups."], answer: "Low viscosity and ability to adapt to small cavities." },
+                  { id: 69, question: "\"Packable composites\" are often used for:", options: ["Sealants.", "Posterior restorations where condensation is desired.", "Class V lesions only.", "Temporary restorations."], answer: "Posterior restorations where condensation is desired." },
+                  { id: 70, question: "High-intensity QTH curing lights are used to:", options: ["Detect caries.", "Polymerize composites quickly.", "Prepare the cavity.", "Remove old restorations."], answer: "Polymerize composites quickly." }
+              ]
+          },
+          {
+              id: 3,
+              title: "Tooth Nomenclature & Notation Systems",
+              questions: [
+                  { id: 101, question: "The two main types of dentition are:", options: ["Primary and Secondary", "Anterior and Posterior", "Maxillary and Mandibular", "Deciduous and Permanent"], answer: "Deciduous and Permanent" },
+                  { id: 102, question: "In the Zsigmondy-Palmer system, primary teeth are denoted by:", options: ["Numbers 1-32", "Letters A-T", "Numbers 1-8", "Letters A-E"], answer: "Letters A-E" },
+                  { id: 103, question: "The Universal Numbering System for permanent teeth uses numbers from:", options: ["1-20", "1-32", "A-T", "1-50"], answer: "1-32" },
+                  { id: 104, question: "In the FDI system, the first digit indicates the:", options: ["Tooth type", "Jaw and side", "Patient's age", "Cavity class"], answer: "Jaw and side" },
+                  { id: 105, question: "In the FDI system, quadrant 3 refers to the:", options: ["Maxillary right", "Maxillary left", "Mandibular left", "Mandibular right"], answer: "Mandibular left" },
+                  { id: 106, question: "The FDI notation for the mandibular left second molar is:", options: ["17", "27", "37", "47"], answer: "37" },
+                  { id: 107, question: "The main advantage of the FDI system is that it is:", options: ["Easy to memorize all numbers", "Universally clear and easy to use", "The oldest system available", "Based on tooth color"], answer: "Universally clear and easy to use" },
+                  { id: 108, question: "In the Universal System, tooth #8 refers to the:", options: ["Maxillary right central incisor", "Maxillary left central incisor", "Mandibular right central incisor", "Mandibular left central incisor"], answer: "Maxillary right central incisor" },
+                  { id: 109, question: "The Palmer notation for the maxillary left first molar is:", options: ["6┘", "└6", "┌6", "6┐"], answer: "┌6" },
+                  { id: 110, question: "Which notation system uses a simple grid but can be confusing when sharing data?", options: ["Universal", "FDI", "Zsigmondy-Palmer", "International"], answer: "Zsigmondy-Palmer" },
+                  { id: 111, question: "In the FDI system for primary teeth, quadrant 6 is:", options: ["Maxillary right", "Maxillary left", "Mandibular left", "Mandibular right"], answer: "Maxillary left" },
+                  { id: 112, question: "The tooth notation \"A\" in the Universal System refers to:", options: ["Maxillary right primary second molar", "Mandibular right primary second molar", "Maxillary right primary central incisor", "Mandibular right primary central incisor"], answer: "Maxillary right primary second molar" },
+                  { id: 113, question: "Which tooth is numbered \"1\" in the Universal System?", options: ["Maxillary right third molar", "Maxillary right central incisor", "Mandibular right central incisor", "Mandibular left central incisor"], answer: "Maxillary right third molar" },
+                  { id: 114, question: "The FDI notation \"48\" refers to:", options: ["Maxillary right third molar", "Mandibular right third molar", "Maxillary left third molar", "Mandibular left third molar"], answer: "Mandibular right third molar" },
+                  { id: 115, question: "In the Palmer notation, the symbol \"┘\" indicates which quadrant?", options: ["Maxillary right", "Maxillary left", "Mandibular left", "Mandibular right"], answer: "Mandibular right" }
+              ]
+          },
+          {
+              id: 4,
+              title: "Histological Considerations - Enamel",
+              questions: [
+                  { id: 126, question: "Enamel is primarily composed of:", options: ["Collagen fibers", "Hydroxyapatite crystals", "Water content", "Organic matrix"], answer: "Hydroxyapatite crystals" },
+                  { id: 127, question: "The direction of cervical enamel rods in permanent teeth is inclined:", options: ["Incisally", "Apically", "Horizontally", "Randomly"], answer: "Apically" },
+                  { id: 128, question: "Gnarled enamel is typically found near:", options: ["The DEJ", "The cementum", "Cusp tips", "The cervical area"], answer: "Cusp tips" },
+                  { id: 129, question: "Hunter-Schreger bands are visible due to:", options: ["Differences in mineralization", "Alternating directions of enamel rods", "Presence of organic material", "Cracks in the enamel"], answer: "Alternating directions of enamel rods" },
+                  { id: 130, question: "Enamel tufts are:", options: ["Hypomineralized ribbon-like structures", "Highly mineralized areas", "Cracks extending from the surface", "Odontoblastic processes in enamel"], answer: "Hypomineralized ribbon-like structures" },
+                  { id: 131, question: "Enamel lamellae represent:", options: ["Leaf-like defects that may allow bacterial entry", "Highly mineralized zones", "Normal enamel rod endings", "Areas of repaired enamel"], answer: "Leaf-like defects that may allow bacterial entry" },
+                  { id: 132, question: "Enamel spindles are formed by:", options: ["Cracks in the enamel", "Odontoblastic processes crossing the DEJ", "Defective enamel formation", "Remnants of enamel organ"], answer: "Odontoblastic processes crossing the DEJ" },
+                  { id: 133, question: "The dentinoenamel junction (DEJ) is characterized by being:", options: ["Smooth and flat", "Scalloped and hypermineralized", "Straight and hypomineralized", "Irregular and porous"], answer: "Scalloped and hypermineralized" },
+                  { id: 134, question: "Why are pits and fissures more susceptible to caries?", options: ["They have thicker enamel", "They have thinner enamel at the base", "They are more mineralized", "They contain no enamel"], answer: "They have thinner enamel at the base" },
+                  { id: 135, question: "During cavity preparation, unsupported enamel must be removed because it:", options: ["Is more resistant to fracture", "Fractures easily", "Bonds better to restorative materials", "Contains more minerals"], answer: "Fractures easily" }
+              ]
+          },
+          {
+              id: 5,
+              title: "Histological Considerations - Dentin",
+              questions: [
+                  { id: 151, question: "Dentin composition is approximately:", options: ["90% inorganic, 10% organic", "70% inorganic, 30% organic", "50% inorganic, 50% organic", "30% inorganic, 70% organic"], answer: "70% inorganic, 30% organic" },
+                  { id: 152, question: "The main organic component of dentin is:", options: ["Elastin", "Collagen", "Keratin", "Mucopolysaccharides"], answer: "Collagen" },
+                  { id: 153, question: "Dentin color is typically:", options: ["Whitish-blue", "Yellowish-white", "Grayish-black", "Reddish-brown"], answer: "Yellowish-white" },
+                  { id: 154, question: "Dentin thickness is greatest at:", options: ["The cervical area", "The pulp chamber", "Cusp tips", "Root apex"], answer: "Cusp tips" },
+                  { id: 155, question: "Dentin hardness compared to enamel is:", options: ["Harder", "Softer", "The same", "Variable"], answer: "Softer" },
+                  { id: 156, question: "The hydrodynamic theory explains dentin:", options: ["Formation", "Sensitivity", "Color", "Permeability"], answer: "Sensitivity" },
+                  { id: 157, question: "Dentin permeability increases with:", options: ["Age", "Decreased tubule density", "Sclerosis", "Proximity to the pulp"], answer: "Proximity to the pulp" },
+                  { id: 158, question: "The smear layer is composed of:", options: ["Pure dentin", "Cutting debris, saliva, and bacteria", "Enamel fragments only", "Bacterial plaque"], answer: "Cutting debris, saliva, and bacteria" },
+                  { id: 159, question: "The smear layer thickness is approximately:", options: ["0.1-0.5 μm", "2-5 μm", "10-15 μm", "20-25 μm"], answer: "2-5 μm" },
+                  { id: 160, question: "Primary dentin is formed:", options: ["After eruption", "Before eruption", "In response to irritation", "Throughout life"], answer: "Before eruption" }
+              ]
+          },
+          {
+              id: 6,
+              title: "Pulp, Cementum & Biological Considerations",
+              questions: [
+                  { id: 176, question: "The pulp is classified as what type of tissue?", options: ["Epithelial tissue", "Muscular tissue", "Specialized connective tissue", "Nervous tissue"], answer: "Specialized connective tissue" },
+                  { id: 177, question: "Which of the following is NOT a primary function of the dental pulp?", options: ["Formative", "Nutritive", "Sensory", "Respiratory"], answer: "Respiratory" },
+                  { id: 178, question: "The formative function of the pulp involves:", options: ["Supplying nutrients to dentin", "Producing dentin", "Transmitting pain sensations", "Fighting bacterial invasion"], answer: "Producing dentin" },
+                  { id: 179, question: "What is the main sensory function of the pulp?", options: ["Temperature distinction", "Pressure sensation", "Pain mediation", "Taste perception"], answer: "Pain mediation" },
+                  { id: 180, question: "With aging, the pulp chamber:", options: ["Expands in size", "Shrinks due to continuous dentin deposition", "Remains the same size", "Becomes more vascular"], answer: "Shrinks due to continuous dentin deposition" },
+                  { id: 181, question: "The receding pattern of the pulp with age is marked by:", options: ["Incremental lines", "Recessional lines", "Contour lines", "Resting lines"], answer: "Recessional lines" },
+                  { id: 182, question: "Cementum covers which part of the tooth?", options: ["The entire crown", "The root surfaces", "The pulp chamber", "The enamel surface"], answer: "The root surfaces" },
+                  { id: 183, question: "Cementum is slightly _____ than dentin.", options: ["Harder", "Softer", "More brittle", "More transparent"], answer: "Softer" },
+                  { id: 184, question: "The inorganic content of cementum is approximately:", options: ["20-30%", "45-50%", "70-75%", "90-95%"], answer: "45-50%" },
+                  { id: 185, question: "Cementum joins enamel at the:", options: ["Dentinoenamel junction", "Cementoenamel junction", "Pulp chamber", "Apex"], answer: "Cementoenamel junction" }
+              ]
+          },
+          {
+              id: 7,
+              title: "Cavity Classifications & Nomenclature",
+              questions: [
+                  { id: 201, question: "According to G.V. Black's classification, Class I cavities involve:", options: ["Proximal surfaces of anterior teeth", "Gingival third of facial or lingual surfaces", "Pit and fissure caries", "Incisal edges and cusp tips"], answer: "Pit and fissure caries" },
+                  { id: 202, question: "Class II cavities involve caries on:", options: ["Proximal surfaces of posterior teeth", "Gingival third of all teeth", "Pit and fissure areas", "Incisal edges of anterior teeth"], answer: "Proximal surfaces of posterior teeth" },
+                  { id: 203, question: "Class III cavities are found on:", options: ["Proximal surfaces of anterior teeth not involving incisal angle", "Gingival third of facial surfaces", "Pit and fissure areas of molars", "Incisal edges of canines"], answer: "Proximal surfaces of anterior teeth not involving incisal angle" },
+                  { id: 204, question: "Class IV cavities involve:", options: ["Proximal surfaces of anterior teeth including incisal angle", "Gingival third of lingual surfaces", "Root surfaces only", "Pit and fissure areas of premorals"], answer: "Proximal surfaces of anterior teeth including incisal angle" },
+                  { id: 205, question: "Class V cavities are located on the:", options: ["Gingival third of facial, lingual, or palatal surfaces", "Proximal surfaces of molars", "Incisal edges of anterior teeth", "Occlusal surfaces of premolars"], answer: "Gingival third of facial, lingual, or palatal surfaces" },
+                  { id: 206, question: "Class VI cavities involve:", options: ["Incisal edges of anterior teeth and cusp tips of posterior teeth", "Gingival third of all teeth", "Root surfaces only", "Proximal surfaces of canines"], answer: "Incisal edges of anterior teeth and cusp tips of posterior teeth" },
+                  { id: 207, question: "A cavity involving one surface is called:", options: ["Simple cavity", "Compound cavity", "Complex cavity", "Composite cavity"], answer: "Simple cavity" },
+                  { id: 208, question: "A cavity involving two surfaces is called:", options: ["Simple cavity", "Compound cavity", "Complex cavity", "Mixed cavity"], answer: "Compound cavity" },
+                  { id: 209, question: "A cavity involving more than two surfaces is called:", options: ["Simple cavity", "Compound cavity", "Complex cavity", "Multiple cavity"], answer: "Complex cavity" },
+                  { id: 210, question: "In the WHO classification, D1 represents:", options: ["Enamel lesion with intact surface", "Enamel cavity", "Dentin cavity", "Pulp involvement"], answer: "Enamel lesion with intact surface" }
+              ]
+          },
+          {
+              id: 8,
+              title: "Principles of Cavity Preparation - Biologic & Mechanical",
+              questions: [
+                  { id: 226, question: "The primary goal of biologic fundamentals in cavity preparation is:", options: ["Maximizing restoration retention", "Protecting pulp and dentin health", "Achieving perfect aesthetics", "Minimizing procedure time"], answer: "Protecting pulp and dentin health" },
+                  { id: 227, question: "Mechanical fundamentals focus on:", options: ["Pulp protection from thermal irritation", "Maintaining tooth and restoration strength", "Preserving periodontal health", "Enhancing tooth color"], answer: "Maintaining tooth and restoration strength" },
+                  { id: 228, question: "Which of the following is NOT considered a biologic fundamental?", options: ["Protection of dentin and pulp", "Control of caries", "Preservation of tooth structure", "Creating undercuts for retention"], answer: "Creating undercuts for retention" },
+                  { id: 229, question: "The normal remaining dentin thickness (RDT) is approximately:", options: ["0.5 mm", "1.0 mm", "3.0 mm", "5.0 mm"], answer: "3.0 mm" },
+                  { id: 230, question: "At what RDT do bacterial effects on the pulp begin?", options: ["0.25 mm", "0.75 mm", "1.5 mm", "2.0 mm"], answer: "0.75 mm" },
+                  { id: 231, question: "The thermal tolerance zone for pulp is:", options: ["50-70°F", "85-132°F", "150-170°F", "200-212°F"], answer: "85-132°F" },
+                  { id: 232, question: "Heat generation during tooth preparation depends on all EXCEPT:", options: ["RPM speed", "Pressure applied", "Patient's age", "Surface area of contact"], answer: "Patient's age" },
+                  { id: 233, question: "Worn or dull burs cause:", options: ["Less vibration and heat", "More efficient cutting", "Increased vibration and heat", "Better visibility"], answer: "Increased vibration and heat" },
+                  { id: 234, question: "To control thermal irritation, one should:", options: ["Increase pressure and cutting time", "Use efficient, sharp burs with coolant", "Avoid using water spray", "Use only high-speed handpieces"], answer: "Use efficient, sharp burs with coolant" },
+                  { id: 235, question: "The ideal temperature for coolant water is:", options: ["20°C", "37°C", "50°C", "60°C"], answer: "37°C" }
+              ]
+          },
+          {
+              id: 9,
+              title: "Principles of Cavity Preparation - Steps & Techniques",
+              questions: [
+                  { id: 301, question: "The first step in cavity preparation is:", options: ["Resistance form", "Outline form", "Retention form", "Convenience form"], answer: "Outline form" },
+                  { id: 302, question: "Outline form establishes the:", options: ["Internal retention features", "Shape and boundaries of the cavity", "Final restoration color", "Pulp protection level"], answer: "Shape and boundaries of the cavity" },
+                  { id: 303, question: "The external outline defines:", options: ["Internal wall shapes", "Marginal boundaries", "Pulp chamber location", "Retention grooves"], answer: "Marginal boundaries" },
+                  { id: 304, question: "The goal of outline form is to place margins on:", options: ["Weak enamel areas", "Sound enamel", "Carious dentin", "Pulp tissue"], answer: "Sound enamel" },
+                  { id: 305, question: "Factors affecting outline form include all EXCEPT:", options: ["Caries extension", "Patient's height", "Esthetic needs", "Restorative material"], answer: "Patient's height" },
+                  { id: 306, question: "Principles of outline form include:", options: ["Leaving weakened structures", "Removing weakened enamel", "Ignoring faults", "Creating rough margins"], answer: "Removing weakened enamel" },
+                  { id: 307, question: "Features of proper outline include:", options: ["Preserving cuspal strength", "Maximizing extension", "Weakening marginal ridges", "Ignoring anatomy"], answer: "Preserving cuspal strength" },
+                  { id: 308, question: "The main factor affecting outline form is:", options: ["Caries extension", "Time of day", "Assistant's skill", "Light intensity"], answer: "Caries extension" },
+                  { id: 309, question: "Enameloplasty is indicated for:", options: ["Deep caries", "Shallow non-carious fissures", "Pulp exposure", "Root surface caries"], answer: "Shallow non-carious fissures" },
+                  { id: 310, question: "The significance of enameloplasty is that it:", options: ["Extends the outline form", "Does not extend the outline form", "Always requires restoration", "Weakens the tooth"], answer: "Does not extend the outline form" }
+              ]
+          },
+          {
+              id: 10,
+              title: "Advanced Concepts & Final Review",
+              questions: [
+                  { id: 351, question: "The modern concept in operative dentistry emphasizes:", options: ["Extension for prevention", "Conservation and prevention", "Maximum tooth reduction", "Full coverage for all teeth"], answer: "Conservation and prevention" },
+                  { id: 352, question: "Minimal intervention dentistry focuses on:", options: ["Early extraction", "Conserving tooth structure", "Large preparations", "Avoiding anesthetics"], answer: "Conserving tooth structure" },
+                  { id: 353, question: "Diagnodent is used for:", options: ["Curing composites", "Detecting hidden caries", "Cutting enamel", "Polishing restorations"], answer: "Detecting hidden caries" },
+                  { id: 354, question: "Air abrasion is a _____ tooth preparation method.", options: ["Drill-free", "Laser-based", "Chemical", "Manual"], answer: "Drill-free" },
+                  { id: 355, question: "Ozone therapy is used in:", options: ["Treatment planning", "Caries disinfection", "Tooth whitening", "Pulp capping"], answer: "Caries disinfection" },
+                  { id: 356, question: "Smart composites are characterized by:", options: ["Fluoride release", "High wear resistance", "Low cost", "Temporary use"], answer: "Fluoride release" },
+                  { id: 357, question: "Incremental packing of composite reduces:", options: ["C-factor stress", "Setting time", "Material cost", "Need for bonding"], answer: "C-factor stress" },
+                  { id: 358, question: "Soft-start polymerization:", options: ["Increases shrinkage stress", "Reduces shrinkage stress", "Hardens composite faster", "Weakens the restoration"], answer: "Reduces shrinkage stress" },
+                  { id: 359, question: "Fiberoptic handpieces improve:", options: ["Illumination", "Cutting speed only", "Cost-effectiveness", "Weight"], answer: "Illumination" },
+                  { id: 360, question: "The FDI system for tooth notation is:", options: ["Universal", "Two-digit", "Palmer", "Letters only"], answer: "Two-digit" }
+              ]
+          }
+      ];
+
+      // --- From constants.ts ---
+      const EGYPTIAN_MOTIVATIONAL_PHRASES = [
+        "يلا يا بطل، مستقبلك مستنيك!",
+        "كل سؤال بتحله صح بيقربك من حلمك.",
+        "ركز وهتوصل، مفيش مستحيل.",
+        "النجاح مش سهل، بس أنت قدها.",
+        "متخافش من الغلط، اتعلم منه وكمل.",
+        "مجهودك النهاردة هو نجاحك بكرة.",
+        "خليك واثق في نفسك، أنت تقدر تعملها."
+      ];
+      const CORRECT_FEEDBACK_MESSAGES = [
+        "إجابة صحيحة! ممتاز.",
+        "عظيم! استمر على هذا النحو.",
+        "أحسنت! واصل التقدم.",
+        "رائع! أنت على الطريق الصحيح.",
+        "مذهل! معلومة قوية."
+      ];
+      const INCORRECT_FEEDBACK_MESSAGES = [
+        "حصل خير. السؤال الجاي فرصتك.",
+        "إجابة غير صحيحة، لكن لا تستسلم.",
+        "مش مشكلة، كلنا بنغلط. المهم نتعلم.",
+        "دي كانت صعبة شوية. ركز في اللي جاي.",
+        "لا تقلق، المحاولة القادمة ستكون أفضل."
+      ];
+
+      // --- From components/ui/* & components/icons/* ---
+      const Card = ({ children, className = '' }) => (
+        <div className={`bg-slate-800 border border-slate-700 rounded-xl shadow-lg p-6 md:p-8 w-full ${className}`}>
+          {children}
+        </div>
+      );
+
+      const Button = ({ children, variant = 'primary', className = '', ...props }) => {
+        const baseClasses = "px-6 py-3 font-bold rounded-lg shadow-md transform transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-opacity-50 disabled:opacity-50 disabled:cursor-not-allowed";
+        const variantClasses = {
+          primary: 'bg-cyan-600 text-white hover:bg-cyan-500 active:scale-95 focus:ring-cyan-400',
+          secondary: 'bg-slate-600 text-white hover:bg-slate-500 active:scale-95 focus:ring-slate-400',
+        };
+        return (
+          <button className={`${baseClasses} ${variantClasses[variant]} ${className}`} {...props}>
+            {children}
+          </button>
+        );
+      };
+      
+      const ProgressCircle = ({
+        progress,
+        size,
+        strokeWidth,
+        text,
+        circleColorClass = 'text-slate-700',
+        progressColorClass = 'text-cyan-500',
+        textColorClass = 'text-slate-100'
+      }) => {
+        const center = size / 2;
+        const radius = center - strokeWidth / 2;
+        const circumference = 2 * Math.PI * radius;
+        const offset = circumference - (progress / 100) * circumference;
+        return (
+          <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
+            <svg className="transform -rotate-90" width={size} height={size}>
+              <circle className={`stroke-current ${circleColorClass}`} strokeWidth={strokeWidth} fill="transparent" r={radius} cx={center} cy={center} />
+              <circle className={`stroke-current ${progressColorClass}`} strokeWidth={strokeWidth} strokeDasharray={circumference} strokeDashoffset={offset} strokeLinecap="round" fill="transparent" r={radius} cx={center} cy={center} style={{ transition: 'stroke-dashoffset 0.3s ease-out, color 0.3s ease' }} />
+            </svg>
+            {text && (<span className={`absolute inset-0 flex items-center justify-center font-bold ${textColorClass}`}>{text}</span>)}
+          </div>
+        );
+      };
+
+      const BookOpenIcon = ({ className }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      );
+      const CheckIcon = ({ className }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      );
+      const XIcon = ({ className }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      );
+
+      // --- From components/Screens & App ---
+      const MotivationalBanner = () => {
+        const [index, setIndex] = React.useState(0);
+        React.useEffect(() => {
+          const interval = setInterval(() => {
+            setIndex((prevIndex) => (prevIndex + 1) % EGYPTIAN_MOTIVATIONAL_PHRASES.length);
+          }, 5000);
+          return () => clearInterval(interval);
+        }, []);
+        return (
+          <header className="fixed top-0 left-0 right-0 bg-slate-800/80 backdrop-blur-sm p-3 text-center z-10 border-b border-slate-700 shadow-lg">
+            <p className="text-sm md:text-base font-semibold text-cyan-300 transition-opacity duration-500">
+              {EGYPTIAN_MOTIVATIONAL_PHRASES[index]}
+            </p>
+          </header>
+        );
+      };
+
+      const WelcomeScreen = ({ onStart }) => (
+        <Card className="text-center animate-fade-in-up">
+          <h1 className="text-4xl md:text-5xl font-bold text-cyan-400 mb-4">أهلاً بك في Operative Quiz</h1>
+          <p className="text-slate-300 text-lg mb-2">مرحباً يا طبيب المستقبل! هذا الاختبار مصمم خصيصاً لمساعدتك على إتقان أساسيات طب الأسنان.</p>
+          <p className="text-slate-400 mb-8">كل سؤال هو خطوة نحو التميز. استعد جيداً، فالمعركة الفكرية على وشك أن تبدأ.</p>
+          <Button onClick={onStart} className="text-xl">جاهز للمعركة؟ ابدأ الآن!</Button>
+        </Card>
+      );
+
+      const ChapterSelectionScreen = ({ chapters, onSelectChapter }) => (
+        <Card className="animate-fade-in">
+          <h2 className="text-3xl font-bold text-center mb-6 text-cyan-400">اختر الفصل الذي تريد اختباره</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {chapters.map((chapter) => (
+              <button key={chapter.id} onClick={() => onSelectChapter(chapter)} className="flex items-center justify-between text-right p-4 bg-slate-700 rounded-lg hover:bg-cyan-700 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-cyan-500 focus:ring-opacity-50 transform hover:-translate-y-1 shadow-md hover:shadow-xl hover:shadow-cyan-900/40">
+                <div className="flex-grow">
+                  <span className="font-bold text-slate-200">{`الفصل ${chapter.id}`}</span>
+                  <p className="text-sm text-slate-300">{chapter.title}</p>
+                </div>
+                <BookOpenIcon className="h-8 w-8 text-cyan-400 ml-4" />
+              </button>
+            ))}
+          </div>
+        </Card>
+      );
+
+      const QuizScreen = ({ chapter, onQuizComplete, onQuit }) => {
+        const [currentQuestionIndex, setCurrentQuestionIndex] = React.useState(0);
+        const [userAnswers, setUserAnswers] = React.useState(() => Array(chapter.questions.length).fill(null));
+        const [timeLeft, setTimeLeft] = React.useState(25);
+        const [feedbackMessage, setFeedbackMessage] = React.useState('');
+        const autoAdvanceTimerRef = React.useRef(null);
+        
+        const currentQuestion = chapter.questions[currentQuestionIndex];
+        const selectedAnswer = userAnswers[currentQuestionIndex];
+        const isAnswered = selectedAnswer !== null;
+
+        const feedbackMessages = React.useMemo(() => ({
+          correct: CORRECT_FEEDBACK_MESSAGES,
+          incorrect: INCORRECT_FEEDBACK_MESSAGES,
+        }), []);
+
+        const score = React.useMemo(() => {
+          return userAnswers.reduce((acc, answer, index) => {
+            if (answer === chapter.questions[index].answer) return acc + 1;
+            return acc;
+          }, 0);
+        }, [userAnswers, chapter.questions]);
+
+        React.useEffect(() => {
+          if (isAnswered || timeLeft <= 0) {
+            if (timeLeft <= 0 && !isAnswered) handleAnswerSelect(null);
+            return;
+          }
+          const timerId = setInterval(() => setTimeLeft(prev => prev - 1), 1000);
+          return () => clearInterval(timerId);
+        }, [timeLeft, isAnswered, currentQuestionIndex]);
+
+        React.useEffect(() => {
+          if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+          if (isAnswered) {
+            autoAdvanceTimerRef.current = window.setTimeout(() => handleNext(), 5000);
+          }
+          return () => {
+            if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+          };
+        }, [isAnswered, currentQuestionIndex]);
+
+        React.useEffect(() => {
+          setTimeLeft(25);
+          setFeedbackMessage('');
+        }, [currentQuestionIndex]);
+
+        const handleAnswerSelect = (option) => {
+          const newAnswers = [...userAnswers];
+          newAnswers[currentQuestionIndex] = option;
+          setUserAnswers(newAnswers);
+
+          if (option === null) {
+            setFeedbackMessage("الوقت انتهى!");
+          } else {
+            const isCorrect = option === currentQuestion.answer;
+            setFeedbackMessage(isCorrect ? feedbackMessages.correct[Math.floor(Math.random() * feedbackMessages.correct.length)] : feedbackMessages.incorrect[Math.floor(Math.random() * feedbackMessages.incorrect.length)]);
+          }
+        };
+
+        const handleNext = () => {
+          if (currentQuestionIndex < chapter.questions.length - 1) {
+            setCurrentQuestionIndex(prev => prev + 1);
+          }
+        };
+
+        const handlePrevious = () => {
+          if (currentQuestionIndex > 0) {
+            setCurrentQuestionIndex(prev => prev - 1);
+          }
+        };
+        
+        const handleFinishQuiz = () => onQuizComplete(score, chapter.questions.length);
+
+        const handleQuit = () => {
+          if (window.confirm('هل أنت متأكد أنك تريد الخروج؟ سيتم فقدان تقدمك الحالي.')) {
+            onQuit();
+          }
+        };
+        
+        const getOptionClasses = (option) => {
+          if (!isAnswered) return 'bg-slate-700 hover:bg-slate-600';
+          if (option === currentQuestion.answer) return 'bg-green-700 border-green-500 ring-2 ring-green-500';
+          if (option === selectedAnswer) return 'bg-red-700 border-red-500';
+          return 'bg-slate-700 opacity-60';
+        };
+
+        const answeredCount = userAnswers.filter(answer => answer !== null).length;
+        const progressPercentage = (answeredCount / chapter.questions.length) * 100;
+
+        return (
+          <Card className="w-full max-w-3xl animate-fade-in-up">
+            <div className="mb-6">
+              <div className="flex justify-between items-center mb-2">
+                <Button variant="secondary" onClick={handleQuit} className="px-3 py-1 text-xs !font-normal">خروج</Button>
+                <div className="text-right text-sm text-slate-400">
+                  <span>{`أجبت على ${answeredCount} من ${chapter.questions.length}`}</span>
+                  <span className="font-bold text-cyan-400 block">{`النتيجة: ${score}`}</span>
+                </div>
+              </div>
+              <div className="w-full bg-slate-700 rounded-full h-2.5">
+                <div className="bg-cyan-600 h-2.5 rounded-full" style={{ width: `${progressPercentage}%`, transition: 'width 0.5s ease-in-out' }}></div>
+              </div>
+            </div>
+            <div className="flex items-start justify-end gap-6 mb-6">
+              <h2 className="text-2xl font-semibold text-slate-100 text-right flex-1 pt-2">{`(${currentQuestionIndex + 1}) ${currentQuestion.question}`}</h2>
+              {!isAnswered && <ProgressCircle size={70} strokeWidth={6} progress={(timeLeft / 25) * 100} text={String(timeLeft)} progressColorClass={timeLeft > 5 ? 'text-cyan-400' : 'text-red-500'} />}
+            </div>
+            <div className="space-y-4 mb-6">
+              {currentQuestion.options.map((option, index) => (
+                <button key={index} onClick={() => handleAnswerSelect(option)} disabled={isAnswered} className={`w-full text-right p-4 rounded-lg border border-transparent transition-all duration-200 ${getOptionClasses(option)} disabled:cursor-not-allowed flex justify-between items-center`}>
+                  <span className="font-semibold">{option}</span>
+                  {isAnswered && option === currentQuestion.answer && <CheckIcon className="h-5 w-5 text-white" />}
+                  {isAnswered && option === selectedAnswer && option !== currentQuestion.answer && <XIcon className="h-5 w-5 text-white" />}
+                </button>
+              ))}
+            </div>
+            {isAnswered && (
+              <div className="mt-6 text-center animate-fade-in h-12">
+                <p className={`text-lg font-bold ${selectedAnswer === currentQuestion.answer || selectedAnswer === null ? 'text-green-400' : 'text-red-400'}`}>
+                  {feedbackMessage}
+                  {selectedAnswer !== currentQuestion.answer && selectedAnswer !== null && <span className="block text-base font-normal text-slate-300 mt-1">{`الإجابة الصحيحة هي: ${currentQuestion.answer}`}</span>}
+                </p>
+              </div>
+            )}
+            <div className="mt-6 flex justify-between items-center">
+              <Button onClick={handlePrevious} disabled={currentQuestionIndex === 0}>السابق</Button>
+              <span className="text-slate-400 font-semibold">{`سؤال ${currentQuestionIndex + 1} / ${chapter.questions.length}`}</span>
+              {currentQuestionIndex < chapter.questions.length - 1 ? (
+                <Button onClick={handleNext}>التالي</Button>
+              ) : (
+                <Button onClick={handleFinishQuiz} variant="primary">إنهاء الاختبار</Button>
+              )}
+            </div>
+          </Card>
+        );
+      };
+
+      const ResultsScreen = ({ score, total, onPlayAgain }) => {
+        const percentage = Math.round((score / total) * 100);
+        const getResultMessage = () => {
+          if (percentage >= 90) return "أداء أسطوري! أنت على وشك أن تصبح من أفضل الأطباء.";
+          if (percentage >= 75) return "ممتاز! معرفتك قوية جداً. استمر في المراجعة للوصول للقمة.";
+          if (percentage >= 50) return "جيد جداً! لديك أساس قوي. بعض المراجعة ستجعلك أفضل.";
+          return "لا بأس! كل رحلة تبدأ بخطوة. استخدم هذا كدافع للمزيد من المذاكرة.";
+        };
+        const scoreColorClass = percentage >= 75 ? 'text-green-400' : percentage >= 50 ? 'text-yellow-400' : 'text-red-400';
+        return (
+          <Card className="text-center animate-fade-in">
+            <h2 className="text-3xl font-bold mb-4 text-cyan-400">انتهى الاختبار!</h2>
+            <p className="text-xl text-slate-300 mb-6">نتيجتك النهائية هي:</p>
+            <div className="my-6 flex flex-col items-center justify-center">
+              <ProgressCircle progress={percentage} size={180} strokeWidth={12} text={`${percentage}%`} progressColorClass={scoreColorClass} textColorClass={`${scoreColorClass} text-5xl`} />
+              <p className="text-slate-400 mt-4 text-lg">{`(${score} من ${total} إجابات صحيحة)`}</p>
+            </div>
+            <p className="text-lg text-slate-200 mb-8">{getResultMessage()}</p>
+            <Button onClick={onPlayAgain}>اختبر فصلاً آخر</Button>
+          </Card>
+        );
+      };
+
+      const App = () => {
+        const [gameState, setGameState] = React.useState('welcome');
+        const [selectedChapter, setSelectedChapter] = React.useState(null);
+        const [lastScore, setLastScore] = React.useState(null);
+
+        const handleStart = () => setGameState('selecting');
+        const handleChapterSelect = (chapter) => {
+          setSelectedChapter(chapter);
+          setGameState('quiz');
+        };
+        const handleQuizComplete = (score, total) => {
+          setLastScore({ score, total });
+          setGameState('results');
+        };
+        const handlePlayAgain = () => {
+          setSelectedChapter(null);
+          setLastScore(null);
+          setGameState('selecting');
+        };
+        const handleQuitQuiz = () => {
+          setSelectedChapter(null);
+          setLastScore(null);
+          setGameState('selecting');
+        };
+
+        const renderContent = () => {
+          switch (gameState) {
+            case 'welcome': return <WelcomeScreen onStart={handleStart} />;
+            case 'selecting': return <ChapterSelectionScreen chapters={quizData} onSelectChapter={handleChapterSelect} />;
+            case 'quiz': return <QuizScreen chapter={selectedChapter} onQuizComplete={handleQuizComplete} onQuit={handleQuitQuiz} />;
+            case 'results': return <ResultsScreen score={lastScore.score} total={lastScore.total} onPlayAgain={handlePlayAgain} />;
+            default: return <WelcomeScreen onStart={handleStart} />;
+          }
+        };
+
+        return (
+          <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col items-center justify-center p-4 selection:bg-cyan-500 selection:text-white">
+            <MotivationalBanner />
+            <main className="w-full max-w-4xl mx-auto flex-grow flex items-center justify-center">
+              {renderContent()}
+            </main>
+            <footer className="w-full text-center p-4 text-xs text-slate-500">
+              Operative Quiz - Designed by TheBoss
+            </footer>
+          </div>
+        );
+      };
+
+      // --- Mount the application ---
+      const rootElement = document.getElementById('root');
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(<App />);
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
